@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiko Dashboard</title>
+  <link rel="icon" type="image/x-icon" href="./img/logo_cleon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <!-- Tambahkan jQuery untuk AJAX -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="header">
+    <div class="container-nav">
+      <div class="logo-nav" style="display:flex; align-items:center;">
+        <img class="logo" src="./img/logo_cleon.png" alt="Logo Cleon" style="width:4.5rem; height:auto;">
+        <button id="back-to-dashboard" style="display:none; margin-left:18px; padding:8px 18px; font-size:1em; font-weight:bold; background:#007bff; color:#fff; border:none; border-radius:5px; cursor:pointer;">&larr; Kembali</button>
+      </div>
+      <div class="nav-links">
+        <a href="#" id="menu-dashboard">Dashboard</a>
+        <a href="#" id="menu-log">Log Perangkat</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bagian Isi -->
+  <main>
+    <div class="info-section">
+      <p>Selamat datang di dashboard penjualan <strong>Wifi Coin</strong>. Berikut adalah data terkini dari beberapa titik lokasi:</p>
+    </div>
+    <div id="loading">
+      <p>Loading data...</p>
+    </div>
+
+    <!-- Bagian Data Controls -->
+    <div id="data-controls" style="display: none;">
+      <p><strong>Last Updated:</strong> <span id="last-updated">--:--:--</span></p>
+      <div class="action-buttons">
+        <button id="refresh-data" onclick="refreshData()">
+          <span class="icon">🔄</span> Refresh Data
+        </button>
+        <button id="copy-data" onclick="copyData()">
+          <span class="icon">📋</span> Copy Data
+        </button>
+        <button id="reset-all" onclick="resetAllStats()">
+          <span class="icon">🔄</span> Reset All Statistics
+        </button>
+      </div>
+      <div class="device-status">
+        <p><strong>Online:</strong> <span id="online-count">--</span></p>
+        <p><strong>Offline:</strong> <span id="offline-count">--</span></p>
+        <p><strong>Waktu Server:</strong> <span id="server-time">Loading...</span></p>
+      </div>
+    </div>
+
+    <!-- Bagian Tabel -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:center;">No</th>
+            <th onclick="sortTable('name')" style="text-align:center;">Lokasi <span id="sort-name">▲▼</span></th>
+            <th onclick="sortTable('total_sales')">Total Sales <span id="sort-total-sales">▲▼</span></th>
+            <th onclick="sortTable('current_sales')">Current Sales <span id="sort-current-sales">▲▼</span></th>
+            <th onclick="sortTable('customer_served')">Customer Served <span id="sort-customer-served">▲▼</span></th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Data dari API akan diisi di sini -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <div id="detail-section" style="display:none; padding:24px; margin-top:8rem;">
+    <h2 id="detail-title" style="text-align:center;">Detail Lokasi</h2>
+    <div id="detail-container">Loading detail...</div>
+  </div>
+  <div id="log-section" style="display:none; padding: 24px; margin-top:8rem; text-align:center;">
+    <h2 style="text-align:center;">Log Status Perangkat</h2>
+    <div id="log-container" style="display:flex; justify-content:center; align-items:center; flex-direction:column;">Loading log...</div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Wifi Coin Dashboard - Cleon. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Script Javascript -->
+  <script>
+    let sortColumn = null;
+    let sortAscending = true;
+    let isFirstLoad = true;
+    let logRefreshInterval; // Untuk auto-refresh log
+
+    // Fungsi untuk memperbarui tabel dengan data API
+    function updateTable(data) {
+        const tableBody = document.getElementById('table-body');
+        tableBody.innerHTML = '';
+        data.forEach((location, index) => {
+            const isProblematic =
+            location.total_sales === null &&
+            location.current_sales === null &&
+            location.customer_served === null;
+            const rowClass = isProblematic ? 'problem-row' : '';
+            const row = `
+            <tr class="${rowClass}">
+                <td>${index + 1}</td>
+                <td>
+                    <a href="#" class="detail-link" data-id="${location.id}" style="color: inherit; text-decoration: none;">${location.name}</a>
+                </td>
+                <td>${location.total_sales !== null ? location.total_sales : "-"}</td>
+                <td>${location.current_sales !== null ? location.current_sales : "-"}</td>
+                <td>${location.customer_served !== null ? location.customer_served : "-"}</td>
+            </tr>
+            `;
+            tableBody.innerHTML += row;
+        });
+        // Tambahkan event listener untuk link detail
+        document.querySelectorAll('.detail-link').forEach(link => {
+          link.onclick = function(e) {
+            e.preventDefault();
+            // Hentikan auto-refresh log jika sedang di halaman log
+            if (logRefreshInterval) {
+              clearInterval(logRefreshInterval);
+            }
+            // Redirect ke detail.html dengan id lokasi, di tab yang sama
+            window.location.href = 'detail.html?id=' + this.getAttribute('data-id');
+          };
+        });
+    }
+
+    function applySorting() {
+        if (!window.salesData || !sortColumn) return;
+        window.salesData.sort((a, b) => {
+            let valueA = a[sortColumn];
+            let valueB = b[sortColumn];
+            if (valueA === null || valueA === undefined) valueA = -Infinity;
+            if (valueB === null || valueB === undefined) valueB = -Infinity;
+            valueA = isNaN(valueA) ? valueA : parseFloat(valueA);
+            valueB = isNaN(valueB) ? valueB : parseFloat(valueB);
+            if (typeof valueA === "string" && typeof valueB === "string") {
+            return sortAscending ? valueA.localeCompare(valueB) : valueB.localeCompare(valueA);
+            }
+            return sortAscending ? valueA - valueB : valueB - valueA;
+        });
+        updateTable(window.salesData);
+        updateHeaders();
+    }
+
+    function sortTable(column) {
+        if (!window.salesData) return;
+        if (sortColumn === column) {
+            sortAscending = !sortAscending;
+        } else {
+            sortColumn = column;
+            sortAscending = true;
+        }
+        applySorting();
+    }
+
+    function updateHeaders() {
+        const headers = {
+            name: document.getElementById("sort-name"),
+            total_sales: document.getElementById("sort-total-sales"),
+            current_sales: document.getElementById("sort-current-sales"),
+            customer_served: document.getElementById("sort-customer-served"),
+        };
+        Object.keys(headers).forEach(col => {
+            headers[col].textContent = "▲▼";
+        });
+        if (sortColumn) {
+            headers[sortColumn].textContent = sortAscending ? "▲" : "▼";
+        }
+    }
+
+    function refreshData() {
+        const loading = document.getElementById('loading');
+        const tableContainer = document.querySelector('.table-container');
+        const dataControls = document.getElementById('data-controls');
+        if (isFirstLoad) {
+            loading.style.display = "block";
+            tableContainer.style.display = "none";
+            dataControls.style.display = "none";
+        }
+        fetch('./api-handler.php')
+            .then(response => response.json())
+            .then(data => {
+            window.salesData = data;
+            window.originalSalesData = data.slice();
+            if (sortColumn) {
+                applySorting();
+            } else {
+                updateTable(data);
+            }
+            let totalDevices = data.length;
+            let onlineDevices = data.filter(device => device.total_sales !== null).length;
+            let offlineDevices = totalDevices - onlineDevices;
+            document.getElementById('online-count').textContent = `${onlineDevices}/${totalDevices}`;
+            document.getElementById('offline-count').textContent = `${offlineDevices}/${totalDevices}`;
+            const now = new Date();
+            const date = now.toLocaleDateString();
+            const time = now.toLocaleTimeString();
+            document.getElementById('last-updated').textContent = `${date} ${time}`;
+            
+            // Update waktu server jika elemen ada
+            const serverTimeElement = document.getElementById('server-time');
+            if (serverTimeElement) {
+                const serverTime = now.toLocaleString('id-ID', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    timeZone: 'Asia/Jakarta'
+                });
+                serverTimeElement.textContent = serverTime;
+            }
+            if (isFirstLoad) {
+                loading.style.display = "none";
+                tableContainer.style.display = "block";
+                dataControls.style.display = "block";
+                isFirstLoad = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching data:', error);
+            if (isFirstLoad) {
+                loading.innerHTML = "⚠ Failed to load data. Please refresh!";
+            }
+        });
+    }
+
+    function resetAllStats() {
+        fetch('./resetAllStatistic.php')
+        .then(response => {
+            // Pastikan respons di-decode sebagai JSON
+            if (!response.ok) {
+            throw new Error("Network response was not ok");
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log("Reset stats response:", data);
+            alert("Reset stats berhasil:\n" + JSON.stringify(data, null, 2));
+            // Opsional: Setelah reset, refresh data di dashboard
+            refreshData();
+        })
+        .catch(error => {
+            console.error("Error resetting stats:", error);
+            alert("Gagal mereset stats.");
+        });
+    }
+
+    function fallbackCopyTextToClipboard(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+
+        textArea.style.position = "fixed";  // Prevent scrolling to bottom
+        textArea.style.top = "-99999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+            document.execCommand('copy');
+            alert("Data berhasil disalin ke clipboard!");
+        } catch (err) {
+            alert("Gagal menyalin data.");
+            console.error('Fallback: Gagal menyalin', err);
+        }
+
+        document.body.removeChild(textArea);
+    }
+
+    // Fungsi copyData, storeMorningDataOnce, copyDataSore, dsb. (tetap sama)
+    function copyData() {
+        if (!window.salesData) return;
+        const lastUpdatedText = document.getElementById("last-updated").textContent;
+        let textToCopy = `\n\n*Last Updated*: ${lastUpdatedText}\n`;
+        let onlineCount = 0;
+        let offlineCount = 0;
+        let totalDevices = window.salesData.length;
+        let offlineDevices = [];
+        let onlineData = [];
+        window.salesData.forEach(location => {
+            if (location.total_sales === null) {
+                offlineDevices.push(`${location.name}`);
+                offlineCount++;
+            } else {
+                onlineData.push(`${location.name}: ${location.customer_served}`);
+                onlineCount++;
+            }
+        });
+        textToCopy += `*Online*: ${onlineCount}/${totalDevices}\n*Offline*: ${offlineCount}/${totalDevices}\n\n`;
+        textToCopy += onlineData.join("\n") + "\n\n";
+
+        if (offlineDevices.length > 0) {
+                textToCopy += `*Offline Devices*:\n${offlineDevices.join("\n")}`;
+            }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("Data berhasil disalin ke clipboard!");
+            }).catch(err => {
+                fallbackCopyTextToClipboard(textToCopy);
+            });
+        } else {
+            fallbackCopyTextToClipboard(textToCopy);
+        }
+    }
+
+    function openDashboard(param) {
+        refreshData();
+    }
+
+    // Fungsi untuk menampilkan detail lokasi di tab yang sama
+    function showDetailSection(id) {
+      // Hentikan auto-refresh log jika sedang di halaman log
+      if (logRefreshInterval) {
+        clearInterval(logRefreshInterval);
+      }
+      document.querySelector('main').style.display = 'none';
+      document.getElementById('log-section').style.display = 'none';
+      document.getElementById('detail-section').style.display = '';
+      document.getElementById('back-to-dashboard').style.display = '';
+      // Pastikan judul detail lokasi selalu di tengah
+      document.getElementById('detail-title').style.textAlign = 'center';
+      document.getElementById('detail-container').innerHTML = 'Loading detail...';
+      // Ambil data detail dari data-lokasi.json
+      fetch('data-lokasi.json')
+        .then(res => res.json())
+        .then(data => {
+          const lokasi = data.find(l => l.id == id);
+          if (!lokasi) {
+            document.getElementById('detail-container').innerHTML = '<p>Data lokasi tidak ditemukan.</p>';
+            document.getElementById('detail-title').textContent = 'Data Tidak Ditemukan';
+            return;
+          }
+          // Saat update judul detail lokasi, pastikan tetap center
+          document.getElementById('detail-title').textContent = lokasi["Nama Site"] || lokasi["name"] || '-';
+          document.getElementById('detail-title').style.textAlign = 'center';
+          // Ambil status real-time dari API
+          fetch('api-handler.php')
+            .then(res => res.json())
+            .then(apiData => {
+              const apiLokasi = apiData.find(l => l.id == id);
+              let statusText = '-';
+              if (apiLokasi) {
+                const isMati = apiLokasi.total_sales === null && apiLokasi.current_sales === null && apiLokasi.customer_served === null;
+                statusText = isMati ? 'Mati' : 'Hidup';
+              }
+              document.getElementById('detail-container').innerHTML = `
+                <table style="width:100%;max-width:900px;background:#fff;border:1.5px solid #ccc;box-shadow:0 2px 16px rgba(0,0,0,0.1);border-radius:12px;border-collapse:collapse;font-size:1.25em;overflow:hidden;">
+                  <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">Alamat:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["Alamat"] || '-'} ${lokasi["Maps"] ? `<a href='${lokasi["Maps"]}' target='_blank'>[Lihat di Maps]</a>` : ''}</td></tr>
+                  <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">WhatsApp:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["No Telp"] ? `<a href='${lokasi["No Telp"]}' target='_blank'>${lokasi["No Telp"]}</a>` : '-'}</td></tr>
+                  <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">Jenis:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["WIRElESS/OPTIK"] || '-'}</td></tr>
+                  <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">SN ONT:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["SN ONT"] || '-'}</td></tr>
+                  <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">ID Pelanggan:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["ID PELANGGAN"] || '-'}</td></tr>
+                  <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">Status:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${statusText}</td></tr>
+                  <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">Mikrotik:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["IP ROUTER (MIKROTIK)"] ? `<a href='${lokasi["IP ROUTER (MIKROTIK)"]}' target='_blank'>${lokasi["IP ROUTER (MIKROTIK)"]}</a>` : '-'}</td></tr>
+                  <tr><th style="text-align:left;padding:18px 16px;">Juanfi:</th><td style="padding:18px 16px;">${lokasi["NOdeMCU"] ? `<a href='${lokasi["NOdeMCU"]}' target='_blank'>${lokasi["NOdeMCU"]}</a>` : '-'}</td></tr>
+                </table>
+              `;
+            });
+        });
+
+      // Fitur Catatan di index.html (Single Page)
+      const noteSectionHTML = `
+<div id="note-section" style="margin-top:32px; background:#f8f9fa; border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,0.07); padding:18px 20px;">
+  <h3 style="margin-top:0;">Catatan Lokasi</h3>
+  <form id="note-form" style="display:flex; gap:8px; margin-bottom:12px;">
+    <input type="hidden" id="note-id" value="">
+    <textarea id="note-text" placeholder="Tulis catatan..." style="flex:1; min-height:40px; border-radius:6px; border:1px solid #ccc; padding:8px;"></textarea>
+    <button type="submit" style="background:#007bff; color:#fff; border:none; border-radius:5px; padding:0 18px; font-weight:bold; cursor:pointer;">Simpan</button>
+  </form>
+  <ul id="note-list" style="list-style:none; padding:0; margin:0;"></ul>
+</div>
+`;
+      // Setelah render tabel detail
+      document.getElementById('detail-container').innerHTML = `
+        <table style="width:100%;max-width:900px;background:#fff;border:1.5px solid #ccc;box-shadow:0 2px 16px rgba(0,0,0,0.1);border-radius:12px;border-collapse:collapse;font-size:1.25em;overflow:hidden;">
+          <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">Alamat:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["Alamat"] || '-'} ${lokasi["Maps"] ? `<a href='${lokasi["Maps"]}' target='_blank'>[Lihat di Maps]</a>` : ''}</td></tr>
+          <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">WhatsApp:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["No Telp"] ? `<a href='${lokasi["No Telp"]}' target='_blank'>${lokasi["No Telp"]}</a>` : '-'}</td></tr>
+          <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">Jenis:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["WIRElESS/OPTIK"] || '-'}</td></tr>
+          <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">SN ONT:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["SN ONT"] || '-'}</td></tr>
+          <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">ID Pelanggan:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["ID PELANGGAN"] || '-'}</td></tr>
+          <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">Status:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${statusText}</td></tr>
+          <tr><th style="text-align:left;padding:18px 16px;border-bottom:1px solid #eee;">Mikrotik:</th><td style="padding:18px 16px;border-bottom:1px solid #eee;">${lokasi["IP ROUTER (MIKROTIK)"] ? `<a href='${lokasi["IP ROUTER (MIKROTIK)"]}' target='_blank'>${lokasi["IP ROUTER (MIKROTIK)"]}</a>` : '-'}</td></tr>
+          <tr><th style="text-align:left;padding:18px 16px;">Juanfi:</th><td style="padding:18px 16px;">${lokasi["NOdeMCU"] ? `<a href='${lokasi["NOdeMCU"]}' target='_blank'>${lokasi["NOdeMCU"]}</a>` : '-'}</td></tr>
+        </table>
+      `;
+
+      // Tambahkan fitur catatan SETELAH tabel detail
+      document.getElementById('detail-container').innerHTML += noteSectionHTML;
+
+      // Lalu jalankan script fitur catatan
+      (function() {
+        const noteForm = document.getElementById('note-form');
+        const noteText = document.getElementById('note-text');
+        const noteIdInput = document.getElementById('note-id');
+        const noteList = document.getElementById('note-list');
+        let currentEditId = null;
+
+        function fetchNotes() {
+          fetch('notes-handler.php?id=' + id)
+            .then(res => res.json())
+            .then(notes => {
+              noteList.innerHTML = '';
+              if (!notes || notes.length === 0) {
+                noteList.innerHTML = '<li style="color:#888;">Belum ada catatan.</li>';
+                return;
+              }
+              notes.forEach(note => {
+                const li = document.createElement('li');
+                li.style = 'margin-bottom:10px; background:#fff; border-radius:6px; padding:10px 12px; box-shadow:0 1px 4px rgba(0,0,0,0.04); display:flex; justify-content:space-between; align-items:center;';
+                li.innerHTML = `
+                  <span style="white-space:pre-line;">${note.text}</span>
+                  <span style="font-size:0.9em; color:#888; margin-left:12px;">${note.time || ''}</span>
+                  <span>
+                    <button onclick="editNote('${note.note_id}', '${note.text.replace(/'/g, "\\'")}')" style='margin-right:6px; background:#ffc107; color:#222; border:none; border-radius:4px; padding:2px 10px; cursor:pointer;'>Edit</button>
+                    <button onclick="deleteNote('${note.note_id}')" style='background:#dc3545; color:#fff; border:none; border-radius:4px; padding:2px 10px; cursor:pointer;'>Hapus</button>
+                  </span>
+                `;
+                noteList.appendChild(li);
+              });
+            });
+        }
+
+        noteForm.onsubmit = function(e) {
+          e.preventDefault();
+          const text = noteText.value.trim();
+          if (!text) return;
+          const payload = { id, text };
+          let method = 'POST';
+          let url = 'notes-handler.php';
+          if (currentEditId) {
+            payload.note_id = currentEditId;
+            method = 'PUT';
+          }
+          fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          })
+            .then(res => res.json())
+            .then(() => {
+              noteText.value = '';
+              noteIdInput.value = '';
+              currentEditId = null;
+              fetchNotes();
+            });
+        };
+
+        window.editNote = function(note_id, text) {
+          noteText.value = text;
+          noteIdInput.value = note_id;
+          currentEditId = note_id;
+          noteText.focus();
+        };
+
+        window.deleteNote = function(note_id) {
+          if (!confirm('Yakin hapus catatan ini?')) return;
+          fetch('notes-handler.php', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, note_id })
+          })
+            .then(res => res.json())
+            .then(() => fetchNotes());
+        };
+
+        fetchNotes();
+      })();
+    }
+    // Tombol kembali ke dashboard
+    document.getElementById('back-to-dashboard').onclick = function() {
+      document.getElementById('detail-section').style.display = 'none';
+      document.querySelector('main').style.display = '';
+      document.getElementById('log-section').style.display = 'none';
+      this.style.display = 'none';
+      // Hentikan auto-refresh log
+      if (logRefreshInterval) {
+        clearInterval(logRefreshInterval);
+      }
+      // Refresh data dashboard
+      refreshData();
+    };
+
+    // Fungsi untuk update waktu server real-time
+    function startServerTimeUpdate() {
+        const serverTimeElement = document.getElementById('server-time');
+        if (!serverTimeElement) return;
+        
+        function updateServerTime() {
+            // Update waktu lokal terlebih dahulu untuk responsivitas
+            const now = new Date();
+            const localTime = now.toLocaleString('id-ID', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: 'Asia/Jakarta'
+            });
+            serverTimeElement.textContent = localTime;
+            
+            // Kemudian sync dengan server setiap 10 detik untuk akurasi
+            if (Math.floor(now.getTime() / 10000) % 10 === 0) {
+                fetch('device-log.php?time=server')
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.server_time) {
+                            serverTimeElement.textContent = data.server_time;
+                        }
+                    })
+                    .catch(error => {
+                        // Tetap gunakan waktu lokal jika server error
+                        console.log('Server time sync failed, using local time');
+                    });
+            }
+        }
+        
+        // Update setiap detik
+        updateServerTime();
+        setInterval(updateServerTime, 1000);
+    }
+
+    // Fungsi untuk update timestamp log secara real-time
+    function startLogTimestampUpdate() {
+        function updateLogTimestamps() {
+            const timestampElements = document.querySelectorAll('.log-timestamp');
+            timestampElements.forEach(element => {
+                const originalTime = element.getAttribute('data-original-time');
+                if (originalTime) {
+                    // Parse waktu asli
+                    const originalDate = new Date(originalTime);
+                    const now = new Date();
+                    
+                    // Hitung selisih waktu
+                    const diffMs = now.getTime() - originalDate.getTime();
+                    const diffSeconds = Math.floor(diffMs / 1000);
+                    const diffMinutes = Math.floor(diffSeconds / 60);
+                    const diffHours = Math.floor(diffMinutes / 60);
+                    const diffDays = Math.floor(diffHours / 24);
+                    
+                    // Format waktu relatif
+                    let relativeTime;
+                    if (diffDays > 0) {
+                        relativeTime = `${diffDays} hari yang lalu`;
+                    } else if (diffHours > 0) {
+                        relativeTime = `${diffHours} jam yang lalu`;
+                    } else if (diffMinutes > 0) {
+                        relativeTime = `${diffMinutes} menit yang lalu`;
+                    } else if (diffSeconds > 30) {
+                        relativeTime = `${diffSeconds} detik yang lalu`;
+                    } else {
+                        relativeTime = 'Baru saja';
+                    }
+                    
+                    // Tampilkan waktu asli dan relatif
+                    element.textContent = `${originalTime} (${relativeTime})`;
+                }
+            });
+        }
+        
+        // Update setiap 30 detik
+        updateLogTimestamps();
+        setInterval(updateLogTimestamps, 30000);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+        refreshData();
+        setInterval(refreshData, 180000);
+        
+        // Mulai update waktu server di dashboard utama
+        const serverTimeElement = document.getElementById('server-time');
+        if (serverTimeElement) {
+            startServerTimeUpdate();
+        }
+        
+        // Mulai update waktu server secara global
+        setInterval(() => {
+            const serverTimeElement = document.getElementById('server-time');
+            if (serverTimeElement) {
+                const now = new Date();
+                const serverTime = now.toLocaleString('id-ID', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    timeZone: 'Asia/Jakarta'
+                });
+                serverTimeElement.textContent = serverTime;
+            }
+        }, 1000);
+        // Navigasi menu
+        document.getElementById('menu-dashboard').onclick = function(e) {
+          e.preventDefault();
+          document.querySelector('main').style.display = '';
+          document.getElementById('log-section').style.display = 'none';
+          document.getElementById('detail-section').style.display = 'none';
+          document.getElementById('back-to-dashboard').style.display = 'none';
+          // Hentikan auto-refresh log
+          if (logRefreshInterval) {
+            clearInterval(logRefreshInterval);
+          }
+          // Refresh data dashboard
+          refreshData();
+        };
+        // Hapus seluruh script/fungsi/tampilan log perangkat di index.html
+        // Ganti event menu log menjadi redirect ke log.html
+        const menuLogElement = document.getElementById('menu-log');
+        menuLogElement.onclick = function(e) {
+          e.preventDefault();
+          window.location.href = 'log.html';
+        };
+    });
+  </script>
+</body>
+</html>
+

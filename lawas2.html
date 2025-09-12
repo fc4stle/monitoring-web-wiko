@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiko Dashboard</title>
+  <link rel="icon" type="image/x-icon" href="./img/logo_cleon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!--Navigation Bar-->
+  <nav class="header">
+    <div class="container-nav">
+      <div class="logo-nav">
+        <img class="logo" src="./img/logo_cleon.png" alt="Logo Cleon" class="logo">
+      </div>
+    <div class="nav-links">
+      <a href="./index.html">Sales Report</a>
+      <a href="./index.html">Dokumentasi Teknis</a>
+    </div>
+    </div>
+  </nav>
+
+  <!--Bagian Isi-->
+  <main>
+    <div class="info-section">
+      <p>Selamat datang di dashboard penjualan <strong>Wifi Coin</strong>. Berikut adalah data terkini dari beberapa titik lokasi:</p>
+    </div>
+    <div id="loading">
+      <p>Loading data...</p>
+    </div>
+
+    <!--Bagian Data Controls-->
+    <div id="data-controls" style="display: none;">
+      <p><strong>Last Updated:</strong> <span id="last-updated">--:--:--</span></p>
+      <div class="action-buttons">
+        <button id="refresh-data" onclick="refreshData()">
+          <span class="icon">🔄</span> Refresh Data
+        </button>
+        <button id="copy-data" onclick="copyData()">
+          <span class="icon">📋</span> Copy Data
+        </button>
+      </div>
+      <div class="device-status">
+        <p><strong>Online:</strong> <span id="online-count">--</span></p>
+        <p><strong>Offline:</strong> <span id="offline-count">--</span></p>
+      </div>
+    </div>
+
+    <!--Bagian Tabel-->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th onclick="sortTable('name')">Lokasi <span id="sort-name">▲▼</span></th>
+            <th onclick="sortTable('total_sales')">Total Sales <span id="sort-total-sales">▲▼</span></th>
+            <th onclick="sortTable('current_sales')">Current Sales <span id="sort-current-sales">▲▼</span></th>
+            <th onclick="sortTable('customer_served')">Customer Served <span id="sort-customer-served">▲▼</span></th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Data dari API akan diisi di sini -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+
+  <!--Footer-->
+  <footer>
+    <p>&copy; 2025 Wifi Coin Dashboard - Cleon. All Rights Reserved.</p>
+  </footer>
+
+
+  <!--Script Javascript-->
+  <script>
+    let sortDirection = {
+      name: true,
+      total_sales: true,
+      current_sales: true,
+      customer_served: true
+    };
+
+    // Variabel untuk membedakan load pertama dengan refresh selanjutnya
+    let isFirstLoad = true;
+
+    function updateTable(data) {
+      const tableBody = document.getElementById('table-body');
+      tableBody.innerHTML = ''; // Bersihkan konten sebelumnya
+
+      data.forEach((location, index) => {
+        const isProblematic =
+          location.total_sales === null &&
+          location.current_sales === null &&
+          location.customer_served === null;
+
+        const rowClass = isProblematic ? 'problem-row' : '';
+
+        if (isProblematic) {
+          console.log(`Row ${index + 1} (${location.name}) is problematic and will have class 'problem-row'.`);
+        }
+
+        const row = `
+          <tr class="${rowClass}">
+            <td>${index + 1}</td>
+            <td>${location.name}</td>
+            <td>${location.total_sales !== null ? location.total_sales : "-"}</td>
+            <td>${location.current_sales !== null ? location.current_sales : "-"}</td>
+            <td>${location.customer_served !== null ? location.customer_served : "-"}</td>
+          </tr>
+        `;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    function sortTable(column) {
+      if (!window.salesData) return;
+
+      sortDirection[column] = !sortDirection[column];
+
+      window.salesData.sort((a, b) => {
+        let valueA = a[column];
+        let valueB = b[column];
+
+        if (valueA === null || valueA === undefined) valueA = -Infinity;
+        if (valueB === null || valueB === undefined) valueB = -Infinity;
+
+        valueA = isNaN(valueA) ? valueA : parseFloat(valueA);
+        valueB = isNaN(valueB) ? valueB : parseFloat(valueB);
+
+        if (typeof valueA === "string" && typeof valueB === "string") {
+          return sortDirection[column] ? valueA.localeCompare(valueB) : valueB.localeCompare(valueA);
+        }
+
+        return sortDirection[column] ? valueA - valueB : valueB - valueA;
+      });
+
+      updateTable(window.salesData);
+      updateHeaders(column);
+    }
+
+    function updateHeaders(activeColumn) {
+      const headers = {
+        name: document.getElementById("sort-name"),
+        total_sales: document.getElementById("sort-total-sales"),
+        current_sales: document.getElementById("sort-current-sales"),
+        customer_served: document.getElementById("sort-customer-served"),
+      };
+
+      Object.keys(headers).forEach(col => {
+        headers[col].textContent = "▲▼";
+      });
+
+      headers[activeColumn].textContent = sortDirection[activeColumn] ? "▲" : "▼";
+    }
+
+    function refreshData() {
+      const loading = document.getElementById('loading');
+      const tableContainer = document.querySelector('.table-container');
+      const dataControls = document.getElementById('data-controls');
+
+      // Tampilkan animasi loading HANYA pada load pertama
+      if (isFirstLoad) {
+        loading.style.display = "block";
+        tableContainer.style.display = "none";
+        dataControls.style.display = "none";
+      }
+
+      fetch('./api-handler.php')
+        .then(response => response.json())
+        .then(data => {
+          window.salesData = data;  // Simpan data secara global
+          updateTable(data);
+
+          let totalDevices = data.length;
+          let onlineDevices = data.filter(device => device.total_sales !== null).length;
+          let offlineDevices = totalDevices - onlineDevices;
+
+          document.getElementById('online-count').textContent = `${onlineDevices}/${totalDevices}`;
+          document.getElementById('offline-count').textContent = `${offlineDevices}/${totalDevices}`;
+
+          const now = new Date();
+          const date = now.toLocaleDateString();
+          const time = now.toLocaleTimeString();
+          document.getElementById('last-updated').textContent = `${date} ${time}`;
+
+          // Jika load pertama, tampilkan data dan sembunyikan loading
+          if (isFirstLoad) {
+            loading.style.display = "none";
+            tableContainer.style.display = "block";
+            dataControls.style.display = "block";
+            isFirstLoad = false;
+          }
+        })
+        .catch(error => {
+          console.error('Error fetching data:', error);
+          if (isFirstLoad) {
+            loading.innerHTML = "⚠ Failed to load data. Please refresh!";
+          }
+        });
+    }
+
+    function copyData() {
+      if (!window.salesData) return;
+
+      const lastUpdatedText = document.getElementById("last-updated").textContent;
+      let textToCopy = `\n\n*Last Updated*: ${lastUpdatedText}\n`;
+
+      let onlineCount = 0;
+      let offlineCount = 0;
+      let totalDevices = window.salesData.length;
+      let offlineDevices = [];
+      let onlineData = [];
+
+      window.salesData.forEach(location => {
+        if (location.total_sales === null) {
+          offlineDevices.push(`${location.name}`);
+          offlineCount++;
+        } else {
+          onlineData.push(`${location.name}: ${location.total_sales}`);
+          onlineCount++;
+        }
+      });
+
+      textToCopy += `*Online*: ${onlineCount}/${totalDevices}\n*Offline*: ${offlineCount}/${totalDevices}\n\n`;
+      textToCopy += onlineData.join("\n") + "\n\n";
+
+      if (offlineDevices.length > 0) {
+        textToCopy += `*Offline Devices*:\n${offlineDevices.join("\n")}`;
+      }
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        alert("Data berhasil disalin ke clipboard!");
+      }).catch(err => {
+        alert("Gagal menyalin data.");
+        console.error(err);
+      });
+    }
+
+    // Saat halaman siap, muat data dan atur auto-refresh tiap 10 detik
+    document.addEventListener("DOMContentLoaded", () => {
+      refreshData();
+      setInterval(refreshData, 180000);
+    });
+  </script>
+</body>
+</html>

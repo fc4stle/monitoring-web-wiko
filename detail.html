@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Lokasi</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body style="margin:0; background:#fff; display: flex; flex-direction: column; min-height: 100vh;">
+  <nav style="width:100%; background:#007bff; color:#fff; padding: 1em 0; display: flex; align-items: center; justify-content: space-between; position:fixed; top:0; left:0; z-index:1000;">
+    <div style="display:flex; align-items:center;">
+      <img src="img/logo_cleon.png" alt="Cleon" style="height:60px; margin-left:52px; margin-right:16px;">
+    </div>
+    <div style="flex:1; text-align:center;">
+      <span style="font-size:1.6em; font-weight:bold;" id="navbar-title">Detail Lokasi</span>
+    </div>
+    <div style="display:flex; align-items:center; margin-right:24px;">
+      <button onclick="window.location.href='index.php'" style="background:#fff; color:#007bff; border:none; border-radius:5px; padding:0.5em 1.2em; font-weight:bold; font-size:1em; cursor:pointer; transition:background 0.2s;">BACK &rarr;</button>
+    </div>
+  </nav>
+
+  <main style="flex:1; padding-top:90px; padding-bottom:10px; display:flex; flex-direction:column; align-items:center;">
+    <div id="loading-container" style="width:100%; max-width:900px; text-align:center; padding:50px 20px;">
+      <div style="font-size:1.2em; color:#666; margin-bottom:20px;">Memuat data lokasi...</div>
+      <div style="width:40px; height:40px; border:4px solid #f3f3f3; border-top:4px solid #007bff; border-radius:50%; animation:spin 1s linear infinite; margin:0 auto;"></div>
+      <div style="margin-top:20px; font-size:1em; color:#888;">
+        <strong>Waktu Server:</strong> <span id="server-time">Loading...</span>
+      </div>
+    </div>
+    
+    <div id="content-container" style="width:100%; max-width:900px; display:none;">
+      <div style="text-align:center; margin-bottom:20px; font-size:1em; color:#666;">
+        <strong>Waktu Server:</strong> <span id="server-time-content">Loading...</span>
+      </div>
+      <table id="detail-table" style="
+        width: 100%;
+        background: #fff;
+        border: 1.5px solid #ccc;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+        border-radius: 12px;
+        border-collapse: collapse;
+        font-size: 1.1em;
+        overflow: hidden;
+      ">
+        <!-- isi tabel dari JS -->
+      </table>
+
+      <!-- Fitur Catatan -->
+      <section id="note-section" style="width:100%; margin-top:32px; background:#f8f9fa; border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,0.07); padding:18px 20px;">
+        <h3 style="margin-top:0;">Catatan Lokasi</h3>
+        <form id="note-form" style="display:flex; gap:8px; margin-bottom:12px;">
+          <input type="hidden" id="note-id" value="">
+          <textarea id="note-text" placeholder="Tulis catatan..." style="flex:1; min-height:40px; border-radius:6px; border:1px solid #ccc; padding:8px;"></textarea>
+          <button type="submit" style="background:#007bff; color:#fff; border:none; border-radius:5px; padding:0 18px; font-weight:bold; cursor:pointer;">Simpan</button>
+        </form>
+        <ul id="note-list" style="list-style:none; padding:0; margin:0;"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer style="text-align:center; background:#007bff; color:#fff; padding:0.8em 0; font-size:1em; margin-top:32px;">
+    &copy; 2025 Wifi Coin Dashboard - Cleon. All Rights Reserved.
+  </footer>
+
+  <script>
+    // Fungsi untuk update waktu server real-time
+    function startServerTimeUpdate() {
+        const serverTimeElement = document.getElementById('server-time');
+        const serverTimeContentElement = document.getElementById('server-time-content');
+        
+        function updateServerTime() {
+            const now = new Date();
+            const serverTime = now.toLocaleString('id-ID', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: 'Asia/Jakarta'
+            });
+            
+            if (serverTimeElement) {
+                serverTimeElement.textContent = serverTime;
+            }
+            if (serverTimeContentElement) {
+                serverTimeContentElement.textContent = serverTime;
+            }
+        }
+        
+        // Update setiap detik
+        updateServerTime();
+        setInterval(updateServerTime, 1000);
+    }
+
+    // Ambil id dari query string
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    // Ambil data detail dari JSON (untuk info lain)
+    fetch('data-lokasi.json')
+      .then(res => res.json())
+      .then(data => {
+        const lokasi = data.find(l => l.id === id);
+        if (!lokasi) {
+          document.getElementById('detail-table').innerHTML = '<tr><td colspan="2">Data lokasi tidak ditemukan.</td></tr>';
+          document.getElementById('navbar-title').textContent = 'Data Tidak Ditemukan';
+          // Tampilkan content container meski data tidak ditemukan
+          document.getElementById('loading-container').style.display = 'none';
+          document.getElementById('content-container').style.display = 'block';
+          return;
+        }
+        document.getElementById('navbar-title').textContent = lokasi["Nama Site"] || lokasi["name"] || '-';
+
+        // Ambil status real-time dari API
+        fetch('api-handler.php')
+          .then(res => res.json())
+          .then(apiData => {
+            const apiLokasi = apiData.find(l => l.id === id);
+            let statusText = '-';
+            if (apiLokasi) {
+              statusText = apiLokasi.status;
+            }
+            document.getElementById('detail-table').innerHTML = `
+              <tr>
+                <th style="text-align:left; padding:10px 8px; border-bottom:1px solid #eee;">Alamat:</th>
+                <td style="padding:10px 8px; border-bottom:1px solid #eee;">
+                  ${lokasi["Alamat"] || '-'} 
+                  ${lokasi["Maps"] ? `<a href="${lokasi["Maps"]}" target="_blank">[Lihat di Maps]</a>` : ''}
+                </td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:10px 8px; border-bottom:1px solid #eee;">WhatsApp:</th>
+                <td style="padding:10px 8px; border-bottom:1px solid #eee;">
+                  ${lokasi["No Telp"] ? `<a href="${lokasi["No Telp"]}" target="_blank">${lokasi["No Telp"]}</a>` : '-'}
+                </td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:10px 8px; border-bottom:1px solid #eee;">Jenis:</th>
+                <td style="padding:10px 8px; border-bottom:1px solid #eee;">${lokasi["WIRElESS/OPTIK"] || '-'}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:10px 8px; border-bottom:1px solid #eee;">SN ONT:</th>
+                <td style="padding:10px 8px; border-bottom:1px solid #eee;">${lokasi["SN ONT"] || '-'}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:10px 8px; border-bottom:1px solid #eee;">ID Pelanggan:</th>
+                <td style="padding:10px 8px; border-bottom:1px solid #eee;">${lokasi["ID PELANGGAN"] || '-'}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:10px 8px; border-bottom:1px solid #eee;">Status:</th>
+                <td style="padding:10px 8px; border-bottom:1px solid #eee;">${statusText}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:10px 8px; border-bottom:1px solid #eee;">Mikrotik:</th>
+                <td style="padding:10px 8px; border-bottom:1px solid #eee;">
+                  ${lokasi["IP ROUTER (MIKROTIK)"] ? `<a href="${lokasi["IP ROUTER (MIKROTIK)"]}" target="_blank">${lokasi["IP ROUTER (MIKROTIK)"]}</a>` : '-'}
+                </td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:10px 8px;">Juanfi:</th>
+                <td style="padding:10px 8px;">
+                  ${lokasi["NOdeMCU"] ? `<a href="${lokasi["NOdeMCU"]}" target="_blank">${lokasi["NOdeMCU"]}</a>` : '-'}
+                </td>
+              </tr>
+            `;
+            
+            // Sembunyikan loading dan tampilkan content
+            document.getElementById('loading-container').style.display = 'none';
+            document.getElementById('content-container').style.display = 'block';
+            
+            // Mulai update waktu server
+            startServerTimeUpdate();
+          });
+      });
+
+    // ========== FITUR CATATAN ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      const noteForm = document.getElementById('note-form');
+      const noteText = document.getElementById('note-text');
+      const noteIdInput = document.getElementById('note-id');
+      const noteList = document.getElementById('note-list');
+      let currentEditId = null;
+
+      function fetchNotes() {
+        fetch('notes-handler.php?id=' + encodeURIComponent(id))
+          .then(res => res.json())
+          .then(notes => {
+            noteList.innerHTML = '';
+            if (!notes || notes.length === 0) {
+              noteList.innerHTML = '<li style="color:#888;">Belum ada catatan.</li>';
+              return;
+            }
+            notes.forEach(note => {
+              const li = document.createElement('li');
+              li.style = 'margin-bottom:10px; background:#fff; border-radius:6px; padding:10px 12px; box-shadow:0 1px 4px rgba(0,0,0,0.04); display:flex; justify-content:space-between; align-items:center;';
+              li.innerHTML = `
+                <span style="white-space:pre-line;">${note.text}</span>
+                <span style="font-size:0.9em; color:#888; margin-left:12px;">${note.time || ''}</span>
+                <span>
+                  <button onclick="editNote('${note.note_id}', '${note.text.replace(/'/g, "\\'")}')" style='margin-right:6px; background:#ffc107; color:#222; border:none; border-radius:4px; padding:2px 10px; cursor:pointer;'>Edit</button>
+                  <button onclick="deleteNote('${note.note_id}')" style='background:#dc3545; color:#fff; border:none; border-radius:4px; padding:2px 10px; cursor:pointer;'>Hapus</button>
+                </span>
+              `;
+              noteList.appendChild(li);
+            });
+          });
+      }
+
+      noteForm.onsubmit = function(e) {
+        e.preventDefault();
+        const text = noteText.value.trim();
+        if (!text) return;
+        const payload = { id, text };
+        let method = 'POST';
+        let url = 'notes-handler.php';
+        if (currentEditId) {
+          payload.note_id = currentEditId;
+          method = 'PUT';
+        }
+        fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(res => res.json())
+          .then(() => {
+            noteText.value = '';
+            noteIdInput.value = '';
+            currentEditId = null;
+            fetchNotes();
+          });
+      };
+
+      window.editNote = function(note_id, text) {
+        noteText.value = text;
+        noteIdInput.value = note_id;
+        currentEditId = note_id;
+        noteText.focus();
+      };
+
+      window.deleteNote = function(note_id) {
+        if (!confirm('Yakin hapus catatan ini?')) return;
+        fetch('notes-handler.php', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, note_id })
+        })
+          .then(res => res.json())
+          .then(() => fetchNotes());
+      };
+
+      if (id) fetchNotes();
+    });
+  </script>
+  <style>
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,766 @@
+nohup: ignoring input
+python3: can't open file 'api.py': [Errno 2] No such file or directory
+2025-07-30 06:21:36 - Device Pasar Beringharjo changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Warmindo Pandawa 2 changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Kota gede changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Alkid changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Krapyak changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Angkringan Sobo changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Warmindo Pak Ndut changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-07-30 06:21:36 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-07-30 06:21:43 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Warmindo Pandawa 2 changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Kota gede changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Alkid changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Krapyak changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Angkringan Sobo changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Warmindo Pak Ndut changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-07-30 06:21:43 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-07-30 06:45:47 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-07-30 06:46:26 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-07-30 13:50:11 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-07-30 13:50:50 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-07-30 13:00:58 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-07-30 13:10:44 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-07-30 13:22:16 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-07-30 13:25:15 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-07-30 14:16:40 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-07-30 14:19:37 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-07-30 14:57:07 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-07-30 15:02:19 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-07-31 06:36:42 - Device Kota gede changed from ONLINE to OFFLINE
+2025-07-31 06:36:42 - Device Angkringan Sobo changed from ONLINE to OFFLINE
+2025-07-31 13:48:26 - Device Kota gede changed from OFFLINE to ONLINE
+2025-08-01 07:39:10 - Device Warmindo Pandawa 2 changed from ONLINE to OFFLINE
+2025-08-01 09:37:36 - Device Warmindo Pandawa 2 changed from OFFLINE to ONLINE
+2025-08-07 14:05:33 - Device Pasar Beringharjo changed from  to ONLINE
+2025-08-07 14:05:33 - Device Angkringan Bu Indah changed from  to ONLINE
+2025-08-07 14:05:33 - Device Kedai Nan-nin changed from  to ONLINE
+2025-08-07 14:05:33 - Device Warmindo Pandawa 2 changed from  to ONLINE
+2025-08-07 14:05:33 - Device Breksi 1 changed from  to ONLINE
+2025-08-07 14:05:33 - Device Breksi 2 changed from  to OFFLINE
+2025-08-07 14:05:33 - Device Breksi 3 changed from  to ONLINE
+2025-08-07 14:05:33 - Device Lapangan Karang changed from  to ONLINE
+2025-08-07 14:05:33 - Device Lapangan Jambidan changed from  to ONLINE
+2025-08-07 14:05:33 - Device Kota gede changed from  to ONLINE
+2025-08-07 14:05:33 - Device Alkid changed from  to ONLINE
+2025-08-07 14:05:33 - Device Krapyak changed from  to ONLINE
+2025-08-07 14:05:33 - Device Lesehan Anugrah changed from  to ONLINE
+2025-08-07 14:05:33 - Device Angkringan Sobo changed from  to ONLINE
+2025-08-07 14:05:33 - Device Warmindo Pak Ndut changed from  to OFFLINE
+2025-08-07 14:05:33 - Device Pasar Ngasem changed from  to ONLINE
+2025-08-07 14:05:33 - Device Stasiun Tugu changed from  to ONLINE
+2025-08-08 10:31:33 - Device Warmindo Pandawa 2 changed from ONLINE to OFFLINE
+2025-08-08 10:31:33 - Device Warmindo Pak Ndut changed from OFFLINE to ONLINE
+2025-08-08 10:56:22 - Device Warmindo Pak Ndut changed from ONLINE to OFFLINE
+2025-08-08 10:58:00 - Device Warmindo Pak Ndut changed from OFFLINE to ONLINE
+2025-08-08 10:59:13 - Device Warmindo Pak Ndut changed from ONLINE to OFFLINE
+2025-08-08 11:01:25 - Device Warmindo Pak Ndut changed from OFFLINE to ONLINE
+2025-08-08 11:02:13 - Device Warmindo Pak Ndut changed from ONLINE to OFFLINE
+2025-08-08 11:11:00 - Device Warmindo Pak Ndut changed from OFFLINE to ONLINE
+2025-08-08 13:08:04 - Device Warmindo Pandawa 2 changed from OFFLINE to ONLINE
+2025-08-08 13:08:04 - Device Warmindo Pak Ndut changed from ONLINE to OFFLINE
+2025-09-06 16:42:17 - Device Warmindo Pandawa 2 changed from ONLINE to OFFLINE
+2025-09-06 16:42:17 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 16:42:17 - Device Angkringan Sobo changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Pasar Beringharjo changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 16:43:21 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 16:47:44 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 16:47:44 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 16:48:09 - Device Pasar Beringharjo changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 16:48:09 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 16:51:10 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 16:51:10 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 16:54:10 - Device Pasar Beringharjo changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 16:54:10 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 16:59:54 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 16:59:54 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 17:00:17 - Device Pasar Beringharjo changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 17:00:17 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 17:06:17 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 17:06:17 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 17:08:55 - Device Pasar Beringharjo changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 17:08:55 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 17:14:55 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 17:14:55 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 17:17:55 - Device Pasar Beringharjo changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 17:17:55 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 17:30:16 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 17:30:16 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 17:33:16 - Device Pasar Beringharjo changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 17:33:16 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 17:54:16 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 17:54:16 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:00:16 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:00:16 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 18:22:08 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 18:22:08 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:25:09 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:25:09 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 18:26:32 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 18:26:32 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:28:09 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:28:09 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 18:32:32 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 18:32:32 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:34:09 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:34:09 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 18:39:29 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 18:39:29 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:40:09 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:40:09 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 18:41:05 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 18:41:05 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:41:21 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:41:21 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:41:32 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 18:42:30 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 18:42:30 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:43:48 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:43:48 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 18:46:48 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 18:46:48 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:49:48 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:49:48 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 18:51:16 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 18:51:16 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 18:58:48 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 18:58:48 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 19:01:48 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 19:01:48 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 19:06:16 - Device Angkringan Bu Indah changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Alkid changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-06 19:06:16 - Device Stasiun Tugu changed from ONLINE to OFFLINE
+2025-09-06 19:07:40 - Device Angkringan Bu Indah changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Alkid changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-06 19:07:40 - Device Stasiun Tugu changed from OFFLINE to ONLINE
+2025-09-06 22:04:16 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:04:28 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:41:17 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 22:42:16 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 22:45:16 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:46:16 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:47:16 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:47:48 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:48:48 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:49:16 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:51:05 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:51:15 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:51:16 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:53:21 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:53:48 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:56:00 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 22:56:16 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 22:56:55 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:56:56 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:57:01 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:57:05 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 22:58:48 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-06 22:59:16 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-06 23:02:48 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-06 23:03:16 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-06 23:13:59 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-06 23:14:09 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-06 23:30:48 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-06 23:31:16 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-07 07:45:34 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-07 07:45:40 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-07 07:46:54 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-07 07:47:40 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-07 08:57:09 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-07 08:57:13 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-07 08:57:18 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-07 08:57:23 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-07 08:57:23 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-07 08:58:03 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-07 08:58:06 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-07 09:07:09 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-07 09:07:24 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-07 10:02:31 - Device Lapangan Jambidan changed from ONLINE to OFFLINE
+2025-09-07 10:34:31 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-07 10:35:09 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-07 10:49:09 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-07 10:49:31 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-07 12:46:17 - Device Lapangan Jambidan changed from OFFLINE to ONLINE
+2025-09-07 14:01:28 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-07 14:01:36 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-07 14:43:08 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-07 14:44:08 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-07 14:52:58 - Device Krapyak changed from ONLINE to OFFLINE
+2025-09-07 15:06:58 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-07 15:07:08 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-07 15:11:18 - Device Krapyak changed from OFFLINE to ONLINE
+2025-09-07 15:32:17 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-09-07 15:32:20 - Device Pasar Beringharjo changed from OFFLINE to ONLINE
+2025-09-07 15:32:50 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-07 15:32:55 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-07 15:33:03 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-07 15:36:08 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-07 15:37:08 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-07 15:48:23 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-07 15:48:33 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-08 08:30:18 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-08 08:30:28 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-08 08:30:33 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-08 08:41:33 - Device Kedai Nan-nin changed from ONLINE to OFFLINE
+2025-09-08 08:43:42 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-08 08:43:43 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-08 08:51:29 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-08 08:51:29 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-08 08:51:33 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-08 09:01:01 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-08 09:01:17 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-08 09:02:05 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-08 09:02:11 - Device Lapangan Karang changed from ONLINE to OFFLINE
+2025-09-08 09:03:24 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-08 09:03:24 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-08 09:03:25 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-08 09:03:25 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-08 09:03:29 - Device Lapangan Karang changed from OFFLINE to ONLINE
+2025-09-08 09:03:30 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-08 09:03:33 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-08 09:14:33 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:14:34 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:19:39 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-08 09:19:43 - Device Pasar Ngasem changed from ONLINE to OFFLINE
+2025-09-08 09:20:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:20:29 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-08 09:20:33 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:20:33 - Device Pasar Ngasem changed from OFFLINE to ONLINE
+2025-09-08 09:21:29 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:23:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:24:29 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:27:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:29:43 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:30:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:32:34 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:32:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:33:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:36:38 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-08 09:37:29 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-08 09:42:29 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:42:34 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:42:38 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-08 09:42:38 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:43:29 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-08 09:43:29 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:45:31 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:45:34 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:45:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:46:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:47:29 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:50:38 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-08 09:51:29 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-08 09:52:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:53:20 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:53:30 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:53:40 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:53:50 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:57:29 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-08 09:57:34 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-08 09:57:38 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-08 09:58:29 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 09:58:34 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:58:38 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 09:59:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:00:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:01:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:02:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:04:34 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:04:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:05:38 - Device Kedai Nan-nin changed from OFFLINE to ONLINE
+2025-09-08 10:07:29 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:07:43 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:08:19 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:08:34 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:09:34 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:09:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:10:38 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-08 10:11:34 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-08 10:11:38 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-08 10:12:34 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-08 10:15:34 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:15:38 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:17:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:18:34 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:18:38 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:25:35 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-08 10:25:49 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:26:10 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:26:34 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:26:34 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:26:49 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:27:24 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:27:37 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:27:40 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:30:34 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-08 10:31:39 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:32:31 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:38:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:38:39 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:39:34 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:39:38 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-08 10:39:38 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-08 10:40:34 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-08 10:40:38 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-08 10:45:38 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-08 10:47:32 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-08 10:47:37 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-08 10:47:38 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-08 10:53:38 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-08 10:54:38 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-12 13:30:08 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 13:30:08 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-12 13:30:09 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 13:30:09 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-12 13:30:31 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-12 13:33:56 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-12 13:34:01 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-12 13:34:17 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-12 13:34:43 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-12 13:34:46 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-12 13:45:58 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-12 13:48:24 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-12 14:04:43 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-12 14:04:44 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-12 14:09:56 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:09:58 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-12 14:10:39 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-12 14:25:42 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-12 14:25:50 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-12 14:25:52 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-12 14:28:14 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-12 14:29:07 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-12 14:30:54 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:34:34 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-12 14:39:05 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-12 14:40:07 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-12 14:44:48 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:46:19 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:46:29 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-12 14:47:52 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:47:53 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:48:00 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:48:02 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-12 14:51:21 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:53:39 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 14:53:48 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-12 14:53:54 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-12 15:08:54 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-12 15:08:59 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-12 15:09:01 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-12 15:10:49 - Device Lesehan Anugrah changed from ONLINE to OFFLINE
+2025-09-12 15:10:57 - Device Lesehan Anugrah changed from OFFLINE to ONLINE
+2025-09-12 15:21:10 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-12 15:21:26 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-12 15:21:44 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-12 15:21:48 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-12 15:24:51 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-12 15:37:22 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-12 15:45:38 - Device Breksi 1 changed from ONLINE to OFFLINE
+2025-09-12 15:45:38 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 15:45:38 - Device Breksi 3 changed from ONLINE to OFFLINE
+2025-09-12 15:45:43 - Device Breksi 1 changed from OFFLINE to ONLINE
+2025-09-12 15:45:43 - Device Breksi 2 changed from OFFLINE to ONLINE
+2025-09-12 15:45:43 - Device Breksi 3 changed from OFFLINE to ONLINE
+2025-09-12 16:00:27 - Device Kota gede changed from ONLINE to OFFLINE
+2025-09-12 16:00:35 - Device Kota gede changed from OFFLINE to ONLINE
+2025-09-12 16:00:54 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 16:00:55 - Device Breksi 2 changed from ONLINE to OFFLINE
+2025-09-12 16:00:56 - Device Breksi 2 changed from ONLINE to OFFLINE
