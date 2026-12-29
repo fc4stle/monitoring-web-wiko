@@ -1,16 +1,26 @@
-# WIKO V2 · Pemetaan kolom
+# WIKO V2 — Pemetaan kolom
 
-29 Desember 2026 · Usulan skema MySQL untuk wiko_v2 · Branch ziya
+29 Desember 2026 · MySQL `wiko_v2` · Rancangan untuk ditinjau tim
 
-Dasar analisis adalah data-lokasi.json, api-handler.php, device_status_last.json, device-log.php dan database.sql. Pemetaan sumber selesai. Tim masih perlu memvalidasi rancangan terhadap migration Laravel. Contoh tidak memuat kredensial atau identitas asli.
+**13 perangkat aktif** di web live menurut laporan Alison pada 29 Desember 2026. Angka ini merupakan acuan pengecekan dashboard pada saat pengamatan. Aplikasi harus menghitung jumlah aktif dari data terbaru, tanpa menetapkan angka 13 di kode.
 
-## 1. Identitas dan relasi
+## 1. Cakupan dan relasi
 
-Gunakan id BIGINT UNSIGNED sebagai primary key internal. devices.location_id mengacu ke locations.id. Tabel status dan riwayat menggunakan device_id yang mengacu ke devices.id. Cocokkan sumber dengan kode perangkat sebagai teks, termasuk kode yang seluruhnya angka.
+| Tabel monitoring | Fungsi | Relasi |
+|---|---|---|
+| `locations` | Alamat, koordinat dan kontak | Satu lokasi dapat memiliki beberapa perangkat |
+| `devices` | Identitas dan konfigurasi perangkat | `location_id` mengacu ke `locations.id` |
+| `device_statuses` | Kondisi dan metrik terbaru | Maksimal satu baris per perangkat, UNIQUE(device_id) |
+| `device_status_logs` | Kondisi awal dan perubahan status | Banyak kejadian per perangkat |
+| `device_snapshots` | Sampel berkala untuk grafik penjualan | Banyak waktu pengambilan per perangkat |
 
-Ada 17 kode unik dan 15 pasangan koordinat. Tiga entri berbagi koordinat dan kode pelanggan. Verifikasi alamat dan PIC sebelum menyatukan lokasi. Jika berbeda, pertahankan entri terpisah hingga terkonfirmasi. Jangan beri batasan unik pada koordinat atau kode pelanggan.
+Gunakan `locations` sebagai satu-satunya tabel lokasi. Kolom `site_name` mempertahankan label perangkat dari data lama. Tabel `users` untuk login terpisah dari lima tabel monitoring.
 
-## 2. data-lokasi.json
+Setiap tabel monitoring memiliki primary key `id BIGINT UNSIGNED`. Ketiga tabel monitoring yang menyimpan status, log dan sampel menggunakan `device_id BIGINT UNSIGNED` yang mengacu ke `devices.id`.
+
+## 2. Pemetaan data-lokasi.json
+
+Berkas lama berisi **17 entri dengan 17 kode unik dan 15 pasangan koordinat**. Tiga entri berbagi koordinat dan kode pelanggan. Cocokkan kode perangkat dengan daftar live sebelum impor. Jangan menghapus empat entri hanya berdasarkan selisih jumlah atau menyatukan lokasi tanpa memeriksa alamat dan PIC.
 
 | Field asli | Tujuan | Tipe usulan | Kosong dari 17 | Aturan impor |
 |---|---|---|---:|---|
@@ -60,7 +70,7 @@ Versi lama menganggap perangkat online jika minimal satu metrik tidak null. Nol 
 
 ## 4. Status terakhir dan riwayat
 
-Snapshot historis berisi 17 perangkat, 13 ONLINE dan 4 OFFLINE. Waktu pada file berasal dari Agustus–September 2025.
+File status Agustus–September 2025 hanya menjadi referensi struktur. Gunakan hasil pemantauan terbaru untuk menentukan perangkat yang aktif hari ini.
 
 | Sumber | Tujuan | Aturan |
 |---|---|---|
@@ -73,7 +83,26 @@ Snapshot historis berisi 17 perangkat, 13 ONLINE dan 4 OFFLINE. Waktu pada file 
 
 Jika status tetap, pertahankan status_changed_at. Perbarui last_seen_at hanya setelah respons valid. Jangan mengisi waktu aktif terakhir dari waktu mulai offline.
 
-## 5. Respons tambahan device-log.php
+## 5. Riwayat penjualan untuk grafik
+
+Simpan satu baris `device_snapshots` per perangkat pada setiap interval pemantauan, termasuk saat status tidak berubah. Pembukaan dashboard membaca sampel tersimpan agar jumlah pengunjung tidak memengaruhi jumlah titik grafik.
+
+| Kolom | Tipe MySQL | Sumber dan aturan |
+|---|---|---|
+| id | BIGINT UNSIGNED AUTO_INCREMENT | Primary key |
+| device_id | BIGINT UNSIGNED NOT NULL | Foreign key ke devices.id |
+| captured_at | DATETIME NOT NULL | Waktu sampel terjadwal, simpan dalam UTC dan tampilkan dalam WIB |
+| total_sales | DECIMAL(18,2) NULL | Respons indeks 1, nilai pada waktu sampel |
+| current_sales | DECIMAL(18,2) NULL | Respons indeks 2, periode perlu dikonfirmasi |
+| customer_served | BIGINT UNSIGNED NULL | Respons indeks 3 |
+| status | VARCHAR(10) NOT NULL | ONLINE atau OFFLINE pada waktu sampel |
+
+- Gunakan `UNIQUE(device_id, captured_at)`. Percobaan ulang untuk interval yang sama menggunakan waktu sampel yang sama.
+- Jika pembacaan gagal, simpan metrik yang tidak tersedia sebagai NULL. Tampilkan jeda pada grafik. Pertahankan angka nol yang benar-benar dikirim perangkat.
+- Urutkan titik berdasarkan `captured_at`. Jika nilai kumulatif, hitung selisih antarbacaan valid per perangkat untuk penjualan per interval. Tandai reset penghitung atau jeda sebelum menghitung agregat.
+- Contoh uji dengan dua pembacaan valid pada waktu berbeda dan status tetap ONLINE menghasilkan dua sampel, satu status terkini dan tidak ada log perubahan tambahan.
+
+## 6. Respons tambahan device-log.php
 
 | Field | Perlakuan |
 |---|---|
@@ -85,7 +114,7 @@ Jika status tetap, pertahankan status_changed_at. Perbarui last_seen_at hanya se
 
 Jangan menjalankan POST untuk melihat log karena operasi tersebut mengosongkan file log.
 
-## 6. Akun lama dan Laravel Breeze
+## 7. Akun lama dan Laravel Breeze
 
 Berkas database.sql hanya mendefinisikan tabel users. Tidak ada definisi tabel lokasi, perangkat, status atau log di berkas ini. Keempat tabel tersebut adalah usulan baru.
 
@@ -97,21 +126,9 @@ Berkas database.sql hanya mendefinisikan tabel users. Tidak ada definisi tabel l
 
 SQL lama tidak menyediakan email atau kolom hak akses. Verifikasi hak admin secara terpisah jika aplikasi membedakan peran. Pembuatan akun dan pengujian login ditangani oleh penanggung jawab Breeze.
 
-## 7. Pemeriksaan sebelum migration
+## 8. Pemeriksaan sebelum migration
 
 - Cocokkan usulan kolom dengan migration tim dan konfirmasi metode login.
 - Uji bahwa 17 kode tetap unik, nilai kosong menjadi NULL dan alias yang berbeda tetap tersimpan.
 - Uji kondisi awal, status tetap, perubahan status, angka nol dan respons tidak valid.
 - Gunakan data sintetis untuk contoh dan pengujian. Jangan menyertakan log asli atau kredensial.
-
-Contoh konfigurasi tersensor untuk dokumentasi
-
-```json
-{"id":"DEMO-01","name":"Site A","alias":"Lokasi A","api_url":"[DISENSOR]","api_token":"[DISENSOR]"}
-```
-
-Contoh status sintetis
-
-```json
-{"Site A":{"status":"ONLINE","timestamp":"2025-01-01 09:00:00"}}
-```
