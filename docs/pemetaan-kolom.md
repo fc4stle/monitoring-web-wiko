@@ -2,7 +2,7 @@
 
 29 Desember 2026 · MySQL `wiko_v2` · Rancangan untuk ditinjau tim
 
-**13 perangkat aktif** di web live menurut laporan Alison pada 29 Desember 2026. Angka ini merupakan acuan pengecekan dashboard pada saat pengamatan. Aplikasi harus menghitung jumlah aktif dari data terbaru, tanpa menetapkan angka 13 di kode.
+**Acuan web live per 29 Desember 2026 — 13 perangkat aktif.** Dashboard menghitung jumlah perangkat aktif dari data terbaru agar angka yang tampil mengikuti kondisi perangkat.
 
 ## 1. Cakupan dan relasi
 
@@ -12,34 +12,40 @@
 | `devices` | Identitas dan konfigurasi perangkat | `location_id` mengacu ke `locations.id` |
 | `device_statuses` | Kondisi dan metrik terbaru | Maksimal satu baris per perangkat, UNIQUE(device_id) |
 | `device_status_logs` | Kondisi awal dan perubahan status | Banyak kejadian per perangkat |
-| `device_snapshots` | Sampel berkala untuk grafik penjualan | Banyak waktu pengambilan per perangkat |
+| `device_snapshots` | Sampel penjualan setiap 5 menit (usulan) | Banyak sampel per perangkat |
 
 Gunakan `locations` sebagai satu-satunya tabel lokasi. Kolom `site_name` mempertahankan label perangkat dari data lama. Tabel `users` untuk login terpisah dari lima tabel monitoring.
 
-Setiap tabel monitoring memiliki primary key `id BIGINT UNSIGNED`. Ketiga tabel monitoring yang menyimpan status, log dan sampel menggunakan `device_id BIGINT UNSIGNED` yang mengacu ke `devices.id`.
+### Aturan migrasi yang diusulkan
+
+- Buat `locations` terlebih dahulu, lalu `devices`, kemudian ketiga tabel yang mengacu ke perangkat.
+- Gunakan `id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY` pada setiap tabel. Kolom wajib diisi kecuali jika ditandai boleh NULL atau memiliki aturan “NULL jika kosong”.
+- Isi `devices.location_id BIGINT UNSIGNED NOT NULL` dengan ID lokasi yang telah dicocokkan. Tetapkan foreign key ke `locations.id`. Tetapkan `UNIQUE(device_code)` pada `devices` dan pertahankan kode sebagai teks.
+- Gunakan `device_id BIGINT UNSIGNED NOT NULL` sebagai foreign key ke `devices.id` pada `device_statuses`, `device_status_logs` dan `device_snapshots`.
+- Simpan semua waktu monitoring dalam UTC. Konversi waktu log lama dari WIB ke UTC saat impor. Tampilkan kembali dalam WIB di dashboard.
 
 ## 2. Pemetaan data-lokasi.json
 
-Berkas lama berisi **17 entri dengan 17 kode unik dan 15 pasangan koordinat**. Tiga entri berbagi koordinat dan kode pelanggan. Cocokkan kode perangkat dengan daftar live sebelum impor. Jangan menghapus empat entri hanya berdasarkan selisih jumlah atau menyatukan lokasi tanpa memeriksa alamat dan PIC.
+Cocokkan kode perangkat dari berkas lama dengan daftar 13 perangkat aktif di web live sebelum impor. Tandai entri yang belum cocok untuk ditinjau. Periksa alamat dan PIC sebelum menggabungkan lokasi yang memiliki koordinat sama.
 
-| Field asli | Tujuan | Tipe usulan | Kosong dari 17 | Aturan impor |
-|---|---|---|---:|---|
-| id | devices.device_code | VARCHAR(100) | 0 | Unik, pertahankan akhiran |
-| Nama Site | devices.site_name | VARCHAR(255) | 0 | Pertahankan per perangkat |
-| Alamat | locations.address | TEXT | 0 | Cek sebelum menggabungkan |
-| Nama PIC | locations.pic_name | VARCHAR(150) | 1 | NULL jika kosong |
-| No Telp | locations.pic_phone | VARCHAR(25) | 0 | Ambil nomor dari tautan WhatsApp setelah validasi |
-| WIRElESS/OPTIK | devices.connection_type | VARCHAR(30) | 0 | Simpan Single atau Multi, konfirmasi artinya |
-| SN ONT | devices.ont_serial_number | VARCHAR(100) | 5 | NULL jika kosong |
-| ID PELANGGAN | devices.customer_code | VARCHAR(100) | 2 | NULL jika kosong, boleh berulang |
-| IP LINK ONT | devices.ont_ip | VARCHAR(45) | 4 | NULL jika kosong |
-| IP ROUTER (MIKROTIK) | devices.router_address | VARCHAR(100) | 8 | Pertahankan port, NULL jika kosong |
-| NOdeMCU | devices.nodemcu_url | TEXT | 0 | URL admin, batasi akses |
-| latitude | locations.latitude | DECIMAL(10,7) | 0 | Rentang −90 hingga 90 |
-| longitude | locations.longitude | DECIMAL(10,7) | 0 | Rentang −180 hingga 180 |
-| Maps | locations.maps_url | TEXT | 0 | Tautan peta |
+| Field asli | Tujuan | Tipe usulan | Aturan impor |
+|---|---|---|---|
+| id | devices.device_code | VARCHAR(100) | Unik, pertahankan akhiran |
+| Nama Site | devices.site_name | VARCHAR(255) | Pertahankan per perangkat |
+| Alamat | locations.address | TEXT | Cek sebelum menggabungkan |
+| Nama PIC | locations.pic_name | VARCHAR(150) | NULL jika kosong |
+| No Telp | locations.pic_phone | VARCHAR(25) | Ambil nomor dari tautan WhatsApp setelah validasi |
+| WIRElESS/OPTIK | devices.connection_type | VARCHAR(30) | Simpan Single atau Multi, konfirmasi artinya |
+| SN ONT | devices.ont_serial_number | VARCHAR(100) | NULL jika kosong |
+| ID PELANGGAN | devices.customer_code | VARCHAR(100) | NULL jika kosong, boleh berulang |
+| IP LINK ONT | devices.ont_ip | VARCHAR(45) | NULL jika kosong |
+| IP ROUTER (MIKROTIK) | devices.router_address | VARCHAR(100) | Pertahankan port, NULL jika kosong |
+| NOdeMCU | devices.nodemcu_url | TEXT | URL admin, batasi akses |
+| latitude | locations.latitude | DECIMAL(10,7) | Rentang −90 hingga 90 |
+| longitude | locations.longitude | DECIMAL(10,7) | Rentang −180 hingga 180 |
+| Maps | locations.maps_url | TEXT | Tautan peta |
 
-Koordinat dibulatkan ke tujuh desimal dalam usulan ini. Jumlah kosong menggambarkan sampel, bukan aturan wajib untuk input baru.
+Bulatkan koordinat ke tujuh desimal. Periksa kelengkapan setiap baris setelah mencocokkan kode dengan daftar aktif.
 
 ## 3. Konfigurasi PHP dan respons dashboard
 
@@ -51,7 +57,7 @@ Koordinat dibulatkan ke tujuh desimal dalam usulan ini. Jumlah kosong menggambar
 | api_url | devices.api_url TEXT | Endpoint backend, terpisah dari URL admin |
 | api_token | devices.api_secret_ref VARCHAR(255) | Simpan referensi ke penyimpanan rahasia. Jangan salin token lama ke repo atau respons |
 
-device_statuses memiliki satu baris per perangkat dengan UNIQUE(device_id). Simpan nilai terbaru. Tambahkan checked_at DATETIME untuk waktu pemeriksaan dan last_seen_at DATETIME NULL untuk respons valid terakhir.
+Setelah pemeriksaan pertama, perbarui baris `device_statuses` berdasarkan `device_id`. Simpan waktu setiap pemeriksaan di `checked_at DATETIME` dan waktu respons valid terakhir di `last_seen_at DATETIME NULL`. Perangkat yang belum diperiksa belum memiliki baris status.
 
 | Respons $results | Tujuan | Aturan |
 |---|---|---|
@@ -66,7 +72,7 @@ device_statuses memiliki satu baris per perangkat dengan UNIQUE(device_id). Simp
 
 Handler membaca array JSON atau teks dengan pemisah pipa. Indeks 0 diabaikan. Tipe angka, satuan penjualan dan periode current_sales perlu dikonfirmasi dari sampel respons yang disamarkan. Jangan menjumlahkan hasil polling sebelum mengetahui apakah nilainya kumulatif.
 
-Versi lama menganggap perangkat online jika minimal satu metrik tidak null. Nol valid. String kosong bisa keliru dianggap online. Validasi format dan bedakan kegagalan pembacaan dari nilai nol. Tetapkan zona waktu sebelum membaca jam.
+Versi lama memeriksa apakah setidaknya satu metrik terisi selain NULL. Untuk V2, usulan aturan ONLINE mensyaratkan respons berhasil dengan minimal satu metrik numerik yang valid. Nilai nol sah. Jika permintaan gagal atau seluruh metrik kosong atau tidak valid, gunakan OFFLINE sebagai status pemantauan dan simpan metrik yang tidak tersedia sebagai NULL. Status ini menunjukkan hasil pembacaan API dan tidak memastikan penyebab gangguan.
 
 ## 4. Status terakhir dan riwayat
 
@@ -78,26 +84,28 @@ File status Agustus–September 2025 hanya menjadi referensi struktur. Gunakan h
 | status | device_statuses.status | ONLINE atau OFFLINE |
 | timestamp | device_statuses.status_changed_at | Waktu inisialisasi atau perubahan status, bukan last_seen_at |
 | logs[].device | device_status_logs.device_id | Resolusi nama lama ke id internal |
-| logs[].timestamp | device_status_logs.changed_at DATETIME | Waktu catatan dalam Asia/Jakarta |
+| logs[].timestamp | device_status_logs.changed_at DATETIME | Waktu sumber dalam WIB (Asia/Jakarta), konversi ke UTC |
 | logs[].status | device_status_logs.status VARCHAR(10) | Catat kondisi awal dan setiap perubahan |
 
-Jika status tetap, pertahankan status_changed_at. Perbarui last_seen_at hanya setelah respons valid. Jangan mengisi waktu aktif terakhir dari waktu mulai offline.
+Pada pembacaan pertama, buat satu log awal dan isi `status_changed_at`. Pada perubahan status, tambahkan satu log dan perbarui waktu tersebut. Jika status tetap, pertahankan `status_changed_at` tanpa menambah log. Perbarui last_seen_at hanya setelah respons valid. Jangan mengisi waktu aktif terakhir dari waktu mulai offline.
 
 ## 5. Riwayat penjualan untuk grafik
 
-Simpan satu baris `device_snapshots` per perangkat pada setiap interval pemantauan, termasuk saat status tidak berubah. Pembukaan dashboard membaca sampel tersimpan agar jumlah pengunjung tidak memengaruhi jumlah titik grafik.
+**Usulan interval snapshot — setiap 5 menit.** Penjadwal menyimpan satu baris per perangkat per interval, termasuk saat status tetap. Dashboard membaca data yang sudah tersimpan. Membuka atau memuat ulang halaman tidak menambah sampel.
+
+Jika 13 perangkat dipantau selama 24 jam penuh, setiap perangkat menghasilkan 288 sampel. Totalnya 3.744 baris per hari atau 112.320 baris dalam 30 hari.
 
 | Kolom | Tipe MySQL | Sumber dan aturan |
 |---|---|---|
 | id | BIGINT UNSIGNED AUTO_INCREMENT | Primary key |
 | device_id | BIGINT UNSIGNED NOT NULL | Foreign key ke devices.id |
-| captured_at | DATETIME NOT NULL | Waktu sampel terjadwal, simpan dalam UTC dan tampilkan dalam WIB |
+| captured_at | DATETIME NOT NULL | Awal interval 5 menit dalam UTC, detik 00 |
 | total_sales | DECIMAL(18,2) NULL | Respons indeks 1, nilai pada waktu sampel |
 | current_sales | DECIMAL(18,2) NULL | Respons indeks 2, periode perlu dikonfirmasi |
 | customer_served | BIGINT UNSIGNED NULL | Respons indeks 3 |
 | status | VARCHAR(10) NOT NULL | ONLINE atau OFFLINE pada waktu sampel |
 
-- Gunakan `UNIQUE(device_id, captured_at)`. Percobaan ulang untuk interval yang sama menggunakan waktu sampel yang sama.
+- Gunakan `UNIQUE(device_id, captured_at)`. Misalnya, pengambilan pukul 10.05 dan percobaan ulang pukul 10.07 WIB memakai satu kunci waktu 03.05 UTC pada tanggal yang sama. Jangan timpa sampel valid dengan percobaan ulang yang gagal.
 - Jika pembacaan gagal, simpan metrik yang tidak tersedia sebagai NULL. Tampilkan jeda pada grafik. Pertahankan angka nol yang benar-benar dikirim perangkat.
 - Urutkan titik berdasarkan `captured_at`. Jika nilai kumulatif, hitung selisih antarbacaan valid per perangkat untuk penjualan per interval. Tandai reset penghitung atau jeda sebelum menghitung agregat.
 - Contoh uji dengan dua pembacaan valid pada waktu berbeda dan status tetap ONLINE menghasilkan dua sampel, satu status terkini dan tidak ada log perubahan tambahan.
@@ -116,19 +124,20 @@ Jangan menjalankan POST untuk melihat log karena operasi tersebut mengosongkan f
 
 ## 7. Akun lama dan Laravel Breeze
 
-Berkas database.sql hanya mendefinisikan tabel users. Tidak ada definisi tabel lokasi, perangkat, status atau log di berkas ini. Keempat tabel tersebut adalah usulan baru.
+Berkas `database.sql` hanya mendefinisikan tabel `users`. Kelima tabel monitoring merupakan usulan baru. **Login Laravel Breeze menggunakan email sebagai satu-satunya identitas masuk**, disertai kata sandi.
 
-| Kolom lama | Definisi lama | Tujuan V2 | Aturan |
+| Sumber | Definisi sumber | Tujuan V2 | Aturan |
 |---|---|---|---|
 | users.id | INT AUTO_INCREMENT PRIMARY KEY | users.id | Biarkan database V2 membuat ID akun baru |
-| users.username | VARCHAR(50) NOT NULL UNIQUE | users.username jika login memakai username | Jika login memakai email, gunakan email yang dikonfirmasi tim. Nama lama bisa menjadi users.name untuk tampilan |
+| Email admin dari tim | Tidak tersedia di SQL lama | users.email | Wajib dan unik. Gunakan alamat email yang telah dikonfirmasi |
 | users.password | VARCHAR(255) NOT NULL | users.password | Buat kredensial baru melalui mekanisme autentikasi Laravel. Jangan impor baris akun contoh |
 
 SQL lama tidak menyediakan email atau kolom hak akses. Verifikasi hak admin secara terpisah jika aplikasi membedakan peran. Pembuatan akun dan pengujian login ditangani oleh penanggung jawab Breeze.
 
-## 8. Pemeriksaan sebelum migration
+## 8. Pemeriksaan migrasi dan pengujian
 
-- Cocokkan usulan kolom dengan migration tim dan konfirmasi metode login.
-- Uji bahwa 17 kode tetap unik, nilai kosong menjadi NULL dan alias yang berbeda tetap tersimpan.
+- Cocokkan kelima tabel dengan migration tim. Uji login admin dengan email dan kata sandi.
+- Verifikasi 13 kode unik untuk 13 perangkat aktif dengan mencocokkannya satu per satu ke web live. Gunakan daftar kode aktual dari web live, bukan urutan entri JSON. Periksa nilai NULL dan alias setelah impor.
+- Uji dua interval 5 menit berturut-turut untuk 13 perangkat. Harapkan 26 baris snapshot untuk kedua interval tersebut. Ulangi interval kedua dan pastikan jumlahnya tetap 26.
 - Uji kondisi awal, status tetap, perubahan status, angka nol dan respons tidak valid.
 - Gunakan data sintetis untuk contoh dan pengujian. Jangan menyertakan log asli atau kredensial.
