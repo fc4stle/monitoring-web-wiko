@@ -28,10 +28,13 @@ class DeviceSeeder extends Seeder
         }
         DB::transaction(function () use ($selected) {
             $locations = new LocationSeeder();
+            $breksi = $locations->breksi($selected);
             foreach ($selected as $key => $row) {
                 $code = (string) $key;
                 $device = DB::table('devices')->where('device_code', $code)->lockForUpdate()->first();
-                $locationId = $locations->resolve($row, $code, $device?->location_id);
+                $locationId = in_array($code, LocationSeeder::BREKSI, true)
+                    ? $breksi
+                    : $locations->resolve($row, $code, $device?->location_id);
                 $values = [
                     'location_id' => $locationId,
                     'site_name' => $row['Nama Site'],
