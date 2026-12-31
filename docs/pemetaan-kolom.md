@@ -1,8 +1,17 @@
 # WIKO V2 — Pemetaan kolom
 
-29 Desember 2026 · MySQL `wiko_v2` · Rancangan untuk ditinjau tim
+Revisi 31 Desember 2026 · MySQL `wiko_v2` · Dokumen awal 29 Desember 2026
 
-**Acuan web live per 29 Desember 2026 — 13 perangkat aktif.** Dashboard menghitung jumlah perangkat aktif dari data terbaru agar angka yang tampil mengikuti kondisi perangkat.
+**13 perangkat aktif pada 12 lokasi.** Breksi 1 dan Breksi 2 berbagi satu `location_id`. Masing-masing memiliki `device_code`, `legacy_name` dan riwayat sendiri. Status OFFLINE tidak mengeluarkan perangkat dari daftar aktif.
+
+| Pemeriksaan 31 Desember | Hasil |
+|---|---|
+| Migration dan seeder lokal | 9 migration berstatus Ran. Setelah seeding ada 13 perangkat, 12 lokasi dan 13 relasi valid. |
+| Pencocokan berdasarkan ID | 13 dari 13 ID ditemukan satu kali di JSON live, termasuk `tanpaID-1` dan `tanpaID-2`. |
+| Koordinat dan nomor PIC | 13 dari 13 cocok setelah pembulatan koordinat ke tujuh desimal dan normalisasi telepon. Pemeriksaan ini tidak memvalidasi nama PIC. |
+| Cakupan | JSON lokal memuat 17 entri. JSON live memuat 16 entri, termasuk 3 entri dengan awalan garis bawah. |
+
+Bagian 2 mengikuti migration dan seeder lokal. Aturan monitoring dan skenario uji pada bagian berikutnya tetap menjadi acuan desain sampai diuji terpisah.
 
 ## 1. Cakupan dan relasi
 
@@ -20,39 +29,62 @@ Gunakan `locations` sebagai satu-satunya tabel lokasi. Kolom `site_name` mempert
 
 - Buat `locations` terlebih dahulu, lalu `devices`, kemudian ketiga tabel yang mengacu ke perangkat.
 - Gunakan `id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY` pada setiap tabel. Kolom wajib diisi kecuali jika ditandai boleh NULL atau memiliki aturan “NULL jika kosong”.
-- Isi `devices.location_id BIGINT UNSIGNED NOT NULL` dengan ID lokasi yang telah dicocokkan. Tetapkan foreign key ke `locations.id`. Tetapkan `UNIQUE(device_code)` pada `devices` dan pertahankan kode sebagai teks.
+- Isi `devices.location_id BIGINT UNSIGNED NOT NULL` dengan ID lokasi yang telah dicocokkan. Tetapkan foreign key ke `locations.id`. Tetapkan `UNIQUE(device_code)` dan `UNIQUE(legacy_name)` pada `devices` dan pertahankan kode sebagai teks.
 - Gunakan `device_id BIGINT UNSIGNED NOT NULL` sebagai foreign key ke `devices.id` pada `device_statuses`, `device_status_logs` dan `device_snapshots`.
 - Simpan semua waktu monitoring dalam UTC. Konversi waktu log lama dari WIB ke UTC saat impor. Tampilkan kembali dalam WIB di dashboard.
 
 ## 2. Pemetaan data-lokasi.json
 
-Cocokkan kode perangkat dari berkas lama dengan daftar 13 perangkat aktif di web live sebelum impor. Tandai entri yang belum cocok untuk ditinjau. Periksa alamat dan PIC sebelum menggabungkan lokasi yang memiliki koordinat sama.
+Gunakan daftar 13 kode yang disepakati tim. Seeder membaca `id` dari JSON lokal. Tabel berikut mencakup seluruh 14 field dasar dan 14 variasi nama pada tiga entri live. **Kolom kedua hanya untuk identifikasi dan audit.** Jangan menghapus awalan secara otomatis, mengimpor tiga entri itu, atau menambah kolom database untuk variasi nama tersebut. Ketiga entri sudah teridentifikasi. Awalan `_` saja tidak membuktikan status operasional perangkat.
 
-| Field asli | Tujuan | Tipe usulan | Aturan impor |
-|---|---|---|---|
-| id | devices.device_code | VARCHAR(100) | Unik, pertahankan akhiran |
-| Nama Site | devices.site_name | VARCHAR(255) | Pertahankan per perangkat |
-| Alamat | locations.address | TEXT | Cek sebelum menggabungkan |
-| Nama PIC | locations.pic_name | VARCHAR(150) | NULL jika kosong |
-| No Telp | locations.pic_phone | VARCHAR(25) | Ambil nomor dari tautan WhatsApp setelah validasi |
-| WIRElESS/OPTIK | devices.connection_type | VARCHAR(30) | Simpan Single atau Multi, konfirmasi artinya |
-| SN ONT | devices.ont_serial_number | VARCHAR(100) | NULL jika kosong |
-| ID PELANGGAN | devices.customer_code | VARCHAR(100) | NULL jika kosong, boleh berulang |
-| IP LINK ONT | devices.ont_ip | VARCHAR(45) | NULL jika kosong |
-| IP ROUTER (MIKROTIK) | devices.router_address | VARCHAR(100) | Pertahankan port, NULL jika kosong |
-| NOdeMCU | devices.nodemcu_url | TEXT | URL admin, batasi akses |
-| latitude | locations.latitude | DECIMAL(10,7) | Rentang −90 hingga 90 |
-| longitude | locations.longitude | DECIMAL(10,7) | Rentang −180 hingga 180 |
-| Maps | locations.maps_url | TEXT | Tautan peta |
+| Field seeder | Variasi live, dikecualikan | Tujuan | Tipe | Aturan |
+|---|---|---|---|---|
+| `id` | `_id` | devices.device_code | VARCHAR(100) | Unik, pertahankan akhiran |
+| `Nama Site` | `_Nama Site` | devices.site_name, devices.legacy_name | VARCHAR(255) | Salin nama asli ke keduanya. legacy_name wajib unik untuk pencocokan log |
+| `Alamat` | `_Alamat` | locations.address | TEXT | Cek sebelum menggabungkan |
+| `Nama PIC` | `_Nama PIC` | locations.pic_name | VARCHAR(150) | NULL jika kosong, tanda hubung, Kota Gede atau Alkid |
+| `No Telp` | `_No Telp` | locations.pic_phone | VARCHAR(25) | Simpan digit nomor WhatsApp sebagai teks, termasuk saat nama PIC NULL |
+| `WIRElESS/OPTIK` | `_WIRElESS/OPTIK` | devices.connection_type | VARCHAR(30) | Simpan Single atau Multi, konfirmasi artinya |
+| `SN ONT` | `_SN ONT` | devices.ont_serial_number | VARCHAR(100) | NULL jika kosong |
+| `ID PELANGGAN` | `_ID PELANGGAN` | devices.customer_code | VARCHAR(100) | NULL jika kosong, boleh berulang |
+| `IP LINK ONT` | `_IP LINK ONT` | devices.ont_ip | VARCHAR(45) | NULL jika kosong |
+| `IP ROUTER (MIKROTIK)` | `_IP ROUTER (MIKROTIK)` | devices.router_address | VARCHAR(100) | Pertahankan port, NULL jika kosong |
+| `NOdeMCU` | `_NOdeMCU` | devices.nodemcu_url | TEXT | URL admin, batasi akses |
+| `latitude` | `_latitude` | locations.latitude | DECIMAL(10,7) | Rentang −90 hingga 90 |
+| `longitude` | `_longitude` | locations.longitude | DECIMAL(10,7) | Rentang −180 hingga 180 |
+| `Maps` | `_Maps` | locations.maps_url | TEXT | Tautan peta |
 
 Bulatkan koordinat ke tujuh desimal. Periksa kelengkapan setiap baris setelah mencocokkan kode dengan daftar aktif.
+
+### Relasi dan pengecualian
+
+- Gunakan `devices.location_id` untuk merujuk ke `locations.id`. Pasangan Breksi memakai satu lokasi berdasarkan kesamaan alamat, kontak, koordinat dan tautan peta yang dikonfirmasi tim. Jangan gunakan koordinat sebagai kunci unik.
+- Pertahankan kode sementara pada `device_code`. Kolom `customer_code` boleh NULL saat ID pelanggan kosong atau berupa tanda hubung.
+- Simpan nama referensi konfigurasi di `api_secret_ref`. Nilai token berasal dari `.env` dan tetap kosong pada template.
+
+### Hasil pencocokan empat perangkat di luar seeder
+
+Pada 31 Desember 2026, pemeriksaan terhadap `id` dan `_id` dalam salinan JSON live menghasilkan rincian berikut.
+
+| Perangkat | ID lokal | Hasil di JSON live |
+|---|---|---|
+| Kedai Nan-nin | `WIFI-COIN-RT001RW003JAGALAN` | Ditemukan melalui `_id` |
+| Breksi 3 | `146145112051-3` | Ditemukan melalui `_id` |
+| Warmindo Pak Ndut | `LM004293` | Ditemukan melalui `_id` |
+| Lesehan Anugrah | `JP000879` | Tidak ditemukan pada `id` maupun `_id` |
+
+Seluruh 17 entri lokal terjelaskan. Sebanyak 13 perangkat masuk seeder, tiga ada di live dengan nama field berawalan garis bawah, dan satu hanya ditemukan di JSON lokal. Pertahankan riwayat keempat perangkat secara terpisah dari impor aktif.
+
+### Catatan halaman lokasi untuk 5 Januari 2027
+
+Tandai blok **Kontak PIC · Perlu login**. Untuk tamu, jangan sertakan nama PIC, telepon maupun tautan WhatsApp dalam respons server, HTML, atribut, data peta atau JSON. Setelah login, tampilkan kontak sesuai izin. Jika nama NULL, tampilkan “Nama belum tersedia”. Tampilkan tautan WhatsApp hanya jika nomor valid. Uji halaman detail dan peta sebagai tamu serta pengguna yang masuk. Ini persyaratan tampilan yang perlu diuji saat implementasi.
 
 ## 3. Konfigurasi PHP dan respons dashboard
 
 | Konfigurasi $locations | Tujuan | Catatan |
 |---|---|---|
 | id | devices.device_code | Cocokkan dengan id JSON |
-| name | devices.legacy_name VARCHAR(255) | Kunci lama untuk impor status dan log |
+| name | devices.legacy_name VARCHAR(255) | Cocokkan dengan Nama Site yang diisi seeder. Tinjau perbedaan sebelum impor log |
 | alias | devices.alias VARCHAR(255) NULL | Bisa berbeda dari name |
 | api_url | devices.api_url TEXT | Endpoint backend, terpisah dari URL admin |
 | api_token | devices.api_secret_ref VARCHAR(255) | Simpan referensi ke penyimpanan rahasia. Jangan salin token lama ke repo atau respons |
